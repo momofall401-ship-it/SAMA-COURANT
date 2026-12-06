@@ -1,0 +1,36 @@
+SamaCourant - Installation dans Eclipse (10 classes, JavaFX + MySQL/WampServer)
+===============================================================================
+
+1) PRÉREQUIS
+   - JDK 17 ou plus
+   - JavaFX SDK 17 à 21  (https://gluonhq.com/products/javafx/)  -> dézippez, ex : C:\javafx-sdk-21\
+   - mysql-connector-j (fichier .jar)  (https://dev.mysql.com/downloads/connector/j/ -> "Platform Independent")
+   - WampServer démarré (icône VERTE). MySQL : localhost:3306, utilisateur root, mot de passe vide.
+
+2) CRÉER LE PROJET DANS ECLIPSE
+   a. File > New > Java Project  -> nom : SamaCourant
+      DÉCOCHER "Create module-info.java".
+   b. Clic droit sur le projet > Properties > Resource > Text file encoding : choisir UTF-8
+      (IMPORTANT, sinon les accents seront abîmés).
+   c. Copiez le dossier "samacourant" (de ce zip, dans src/) dans le dossier "src" du projet. F5 pour rafraîchir.
+   d. Clic droit sur le projet > Build Path > Configure Build Path > Libraries > Classpath > Add External JARs :
+        - tous les .jar du dossier javafx-sdk-XX\lib
+        - mysql-connector-j-XX.jar
+
+3) CONFIGURER LE LANCEMENT
+   Run > Run Configurations > Java Application > Main (projet SamaCourant) > onglet Arguments > VM arguments :
+        --module-path "C:\javafx-sdk-21\lib" --add-modules javafx.controls
+   (adaptez le chemin vers votre dossier lib de JavaFX)
+
+4) LANCER
+   Run. La base "economie_electricite", les tables et les données de démonstration sont créées
+   automatiquement. Vérifiez-les dans phpMyAdmin (http://localhost/phpmyadmin).
+
+PERSONNALISATION
+   - Tarifs par tranches : table "tarif" (phpMyAdmin). Les valeurs fournies sont indicatives.
+   - Mot de passe MySQL différent ? Modifiez MOT_DE_PASSE dans DatabaseManager.java.
+   - Couleurs : constantes ROUGE, ROUGE_FONCE, ROUGE_CLAIR dans Main.java.
+
+LES 10 CLASSES
+   Main, DatabaseManager, Appareil, Releve, Dao, ConsommationService, MoteurRegles,
+   AppareilsView, ScenariosAlertesView, TableauBordView
